@@ -1,0 +1,11 @@
+{
+  "name": "crisp-skills",
+  "owner": { "name": "Justin Chung" },
+  "plugins": [
+    {
+      "name": "crisp",
+      "source": "./",
+      "description": "Research dishes and write them into your Crisp cookbook as signed, cited recipes; edit existing recipes from plain-language instructions."
+    }
+  ]
+}

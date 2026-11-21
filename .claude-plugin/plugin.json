@@ -1,0 +1,10 @@
+{
+  "name": "crisp",
+  "version": "0.1.0",
+  "description": "Research dishes and write them into your Crisp cookbook as signed, cited recipes; edit existing recipes from plain-language instructions.",
+  "author": { "name": "Justin Chung" },
+  "homepage": "https://github.com/justin13888/crisp-skills",
+  "repository": "https://github.com/justin13888/crisp-skills",
+  "license": "MIT",
+  "keywords": ["recipes", "cooking", "crisp", "mcp"]
+}

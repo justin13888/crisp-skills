@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "crisp": {
+      "command": "crisp-mcp",
+      "env": {
+        "CRISP_KEY_FILE": "${CRISP_KEY_FILE:-}",
+        "CRISP_KEY_PASSPHRASE_FILE": "${CRISP_KEY_PASSPHRASE_FILE:-}",
+        "CRISP_DISPLAY_NAME": "${CRISP_DISPLAY_NAME:-}",
+        "CRISP_LIBRARY_DIR": "${CRISP_LIBRARY_DIR:-}",
+        "CRISP_SERVER_URL": "${CRISP_SERVER_URL:-}",
+        "CRISP_SERVER_USERNAME": "${CRISP_SERVER_USERNAME:-}"
+      }
+    }
+  }
+}
