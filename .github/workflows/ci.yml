@@ -17,3 +17,32 @@ jobs:
           python-version: "3.12"
       - name: Check skills
         run: python3 scripts/check_skills.py
+      - name: Test the launcher
+        run: python3 scripts/test_launcher.py
+
+  # Downloads the pinned release as a user's first start does, and shakes
+  # hands with it.
+  start:
+    name: Start crisp-mcp (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Handshake
+        shell: bash
+        run: |
+          . scripts/crisp-mcp.release
+          export CLAUDE_PLUGIN_DATA="$RUNNER_TEMP/plugin data"
+          request='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}'
+          reply=$(echo "$request" | scripts/crisp-mcp.sh) || true
+          echo "$reply"
+          grep -F "\"version\":\"$version\"" <<< "$reply"
+
+  plugin:
+    name: Plugin manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes @anthropic-ai/claude-code plugin validate --strict .

@@ -1,10 +1,48 @@
 {
   "name": "crisp",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Research dishes and write them into your Crisp cookbook as signed, cited recipes; edit existing recipes from plain-language instructions.",
   "author": { "name": "Justin Chung" },
   "homepage": "https://github.com/justin13888/crisp-skills",
   "repository": "https://github.com/justin13888/crisp-skills",
   "license": "MIT",
-  "keywords": ["recipes", "cooking", "crisp", "mcp"]
+  "keywords": [
+    "recipes",
+    "cooking",
+    "crisp",
+    "mcp"
+  ],
+  "userConfig": {
+    "key_file": {
+      "type": "file",
+      "title": "Identity key file",
+      "description": "Full path of the identity backup you downloaded from the Crisp web app (Settings, Identity). Only you may be able to read it: chmod 600. Needed to save recipes."
+    },
+    "key_passphrase": {
+      "type": "string",
+      "title": "Identity key passphrase",
+      "description": "The passphrase of that backup. Needed with the key file.",
+      "sensitive": true
+    },
+    "display_name": {
+      "type": "string",
+      "title": "Display name",
+      "description": "The name your recipes are signed under."
+    },
+    "server_url": {
+      "type": "string",
+      "title": "Crisp server",
+      "description": "For publishing and searching, such as https://crisp.example.com. Leave empty to work without a server."
+    },
+    "server_username": {
+      "type": "string",
+      "title": "Server username",
+      "description": "The username your identity is registered under there. Needed with a server."
+    },
+    "library_dir": {
+      "type": "directory",
+      "title": "Library folder",
+      "description": "Where recipes are stored. Leave empty for ~/.local/share/crisp/library."
+    }
+  }
 }

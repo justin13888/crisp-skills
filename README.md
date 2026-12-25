@@ -20,40 +20,49 @@ authentic one", because neither is verifiable. Instead, they record:
 
 Each point is cited, and contested points are marked as contested.
 
-## Requirements
-
-The skills write recipes through **`crisp-mcp`**, the Crisp MCP server, which
-signs them with your own key. Install it from the Crisp repository and
-configure it as described in
-[docs/mcp.md](https://github.com/justin13888/Crisp/blob/master/docs/mcp.md):
-
-```bash
-git clone https://github.com/justin13888/Crisp && cd Crisp
-cargo install --path mcp
-```
-
-The skills also need web search and page fetching in the agent.
-
 ## Install
 
 ### As a Claude Code plugin
 
-The plugin bundles both skills and declares the `crisp` MCP server, which it
-configures from your environment variables:
+The plugin holds both skills and runs **`crisp-mcp`**, the Crisp MCP server
+that signs recipes with your own key. There is nothing else to install:
 
 ```bash
-export CRISP_KEY_FILE="$HOME/.config/crisp/crisp-identity.crispkey"
-export CRISP_KEY_PASSPHRASE_FILE="$HOME/.config/crisp/passphrase"
-export CRISP_DISPLAY_NAME="Your Name"
+claude plugin marketplace add justin13888/crisp-skills
+claude plugin install crisp@crisp-skills
 ```
+
+Then start Claude Code and fill in the settings:
 
 ```text
-/plugin marketplace add justin13888/crisp-skills
-/plugin install crisp@crisp-skills
+/plugin configure crisp@crisp-skills
 ```
 
+| Setting | Needed for |
+| --- | --- |
+| Identity key file, its passphrase, and a display name | Saving recipes. Download the key from the Crisp web app under *Settings → Identity*, and run `chmod 600` on it |
+| Crisp server and your username there | Publishing and searching |
+| Library folder | Nothing; the default is `~/.local/share/crisp/library` |
+
+Set the key file together with its passphrase, and the server together with
+its username: `crisp-mcp` does not start with half of either. All of them may
+stay empty, and the model can then draft and check recipes but not save them.
+Claude Code keeps the passphrase in its credential store, apart from the other
+settings. Run `/reload-plugins` after a change, and ask for `crisp_status` to
+see what works. On a server that signs in through a provider, it also answers
+with a code to approve once in the web app
+([how](https://github.com/justin13888/Crisp/blob/master/docs/mcp.md#servers-that-sign-in-through-a-provider)).
+
+On first start the plugin downloads the `crisp-mcp` release named in
+[`scripts/crisp-mcp.release`](scripts/crisp-mcp.release) and runs it only if it
+matches the checksum there. Releases cover Linux on x86_64 and arm64 (glibc
+2.36 or newer) and macOS on Apple silicon. Elsewhere, build `crisp-mcp` from
+source and use the plain skills below.
+
 If you already added the server yourself with `claude mcp add crisp`, remove
-one of the two so that only one `crisp` server runs.
+it, so that only one `crisp` server runs.
+
+The skills also need web search and page fetching in the agent.
 
 ### As plain skills
 
@@ -68,7 +77,8 @@ ln -s "$PWD/crisp-skills/skills/build-recipe" ~/.claude/skills/build-recipe
 ln -s "$PWD/crisp-skills/skills/edit-recipe" ~/.claude/skills/edit-recipe
 ```
 
-Then add the MCP server as described in docs/mcp.md.
+Then install and add the MCP server as described in
+[docs/mcp.md](https://github.com/justin13888/Crisp/blob/master/docs/mcp.md).
 
 ## Use
 
@@ -91,7 +101,12 @@ only those tools. CI runs the same check:
 
 ```bash
 python3 scripts/check_skills.py
+python3 scripts/test_launcher.py
 ```
+
+To move to another `crisp-mcp` release, copy its version and the checksums in
+its `SHA256SUMS` into `scripts/crisp-mcp.release`, and raise `version` in
+`.claude-plugin/plugin.json`, without which nobody receives the update.
 
 ## License
 
