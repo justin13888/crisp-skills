@@ -1,0 +1,7 @@
+# The crisp-mcp release this plugin runs: https://github.com/justin13888/Crisp/releases
+# The checksums are copied from the release's SHA256SUMS. scripts/crisp-mcp.sh reads this.
+version=0.1.0-rc.1
+base_url=https://github.com/justin13888/Crisp/releases/download/v0.1.0-rc.1
+sha256_x86_64_unknown_linux_gnu=
+sha256_aarch64_unknown_linux_gnu=
+sha256_aarch64_apple_darwin=

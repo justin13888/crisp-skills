@@ -1,5 +1,6 @@
 {
   "name": "crisp-skills",
+  "description": "Agent skills for Crisp, the offline-first cookbook, with the MCP server they use.",
   "owner": { "name": "Justin Chung" },
   "plugins": [
     {
