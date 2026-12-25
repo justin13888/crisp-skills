@@ -2,6 +2,6 @@
 # The checksums are copied from the release's SHA256SUMS. scripts/crisp-mcp.sh reads this.
 version=0.1.0-rc.1
 base_url=https://github.com/justin13888/Crisp/releases/download/v0.1.0-rc.1
-sha256_x86_64_unknown_linux_gnu=
-sha256_aarch64_unknown_linux_gnu=
-sha256_aarch64_apple_darwin=
+sha256_x86_64_unknown_linux_gnu=b0054c51d6771e156b86d7af7601d6f8370f55a12b09ebb5b8898430741750be
+sha256_aarch64_unknown_linux_gnu=a4b4c29037f57a0fcf89033cde12ac92b44c1b88a129a6caadd486f235b61080
+sha256_aarch64_apple_darwin=9bd505f163f8b0532a23ec1c8f929285d6190e59adb066c1b62e06465f7f6dbf
