@@ -1,14 +1,15 @@
 {
   "mcpServers": {
     "crisp": {
-      "command": "crisp-mcp",
+      "command": "sh",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/crisp-mcp.sh"],
       "env": {
-        "CRISP_KEY_FILE": "${CRISP_KEY_FILE:-}",
-        "CRISP_KEY_PASSPHRASE_FILE": "${CRISP_KEY_PASSPHRASE_FILE:-}",
-        "CRISP_DISPLAY_NAME": "${CRISP_DISPLAY_NAME:-}",
-        "CRISP_LIBRARY_DIR": "${CRISP_LIBRARY_DIR:-}",
-        "CRISP_SERVER_URL": "${CRISP_SERVER_URL:-}",
-        "CRISP_SERVER_USERNAME": "${CRISP_SERVER_USERNAME:-}"
+        "CRISP_KEY_FILE": "${user_config.key_file}",
+        "CRISP_KEY_PASSPHRASE": "${user_config.key_passphrase}",
+        "CRISP_DISPLAY_NAME": "${user_config.display_name}",
+        "CRISP_SERVER_URL": "${user_config.server_url}",
+        "CRISP_SERVER_USERNAME": "${user_config.server_username}",
+        "CRISP_LIBRARY_DIR": "${user_config.library_dir}"
       }
     }
   }
